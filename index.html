@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>USUIHONviewer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 暗転用オーバーレイ（戻る遷移時） -->
+  <div id="fade-overlay"></div>
+
+  <!-- 任意の戻りリンクボタン（books.jsonでback_url設定時のみ表示） -->
+  <button id="back-btn" style="display: none;">← 戻る</button>
+
+  <!-- Three.js描画キャンバス -->
+  <div id="viewer-container"></div>
+
+  <!-- 操作UI -->
+  <div class="controls">
+    <button id="btn-next">＜ 次のページ</button>
+    <span id="page-num">1 / 1</span>
+    <button id="btn-prev">前のページ ＞</button>
+  </div>
+
+  <!-- Three.js本体（r128） -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="main.js" charset="utf-8"></script>
+</body>
+</html>

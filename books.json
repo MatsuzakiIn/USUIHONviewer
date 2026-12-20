@@ -1,0 +1,18 @@
+{
+  "viewer_name": "USUIHONviewer",
+  "default_book": "work-01",
+  "back_url": "https://github.com/MatsuzakiIn/USUIHONviewer",
+  "back_label": "← USUIHONviewerに戻る",
+  "works": {
+    "work-01": {
+      "title": "NIKU食系JOSHI",
+      "page_dir": "books/sample-01/",
+      "page_count": 8,
+      "page_ext": "jpg",
+      "start_num": 0,
+      "digits": 2,
+      "back_cover": true,
+      "size": "b5"
+    }
+  }
+}

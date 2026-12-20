@@ -1,0 +1,144 @@
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #1a1a1a;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  height: 100vh;
+  height: 100dvh;
+  font-family: sans-serif;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  position: relative;
+}
+
+/* 暗転用オーバーレイ */
+#fade-overlay {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.45s ease;
+  z-index: 9999;
+}
+
+#fade-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* 任意の戻るボタン */
+#back-btn {
+  position: fixed;
+  top: 14px;
+  left: 14px;
+  z-index: 20;
+  padding: 8px 15px;
+  font-size: 13px;
+  font-weight: bold;
+  background-color: rgba(35, 30, 27, 0.85);
+  color: #fffaf0;
+  border: 1px solid rgba(255, 250, 240, 0.3);
+  border-radius: 20px;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+  transition: background-color 0.2s, transform 0.15s;
+}
+
+#back-btn:hover {
+  background-color: rgba(65, 55, 48, 0.95);
+  transform: translateY(-1px);
+}
+
+#viewer-container {
+  width: 100vw;
+  width: 100dvw;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  touch-action: none;
+  cursor: grab;
+}
+
+#viewer-container:active {
+  cursor: grabbing;
+}
+
+canvas {
+  display: block;
+  outline: none;
+  touch-action: none;
+}
+
+/* 操作UI */
+.controls {
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  z-index: 10;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.controls button {
+  padding: 8px 16px;
+  font-size: 14px;
+  background-color: rgba(51, 51, 51, 0.85);
+  color: #fff;
+  border: 1px solid #555;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.controls button:hover {
+  background-color: #555;
+}
+
+.controls button:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+/* スマホ横画面（回転時）のレイアウト切り替え */
+@media (orientation: landscape) {
+  #viewer-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100dvh;
+    z-index: 1;
+  }
+
+  .controls {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    height: auto;
+    z-index: 10;
+    background-color: rgba(0, 0, 0, 0.6);
+    padding: 6px 14px;
+    border-radius: 20px;
+    backdrop-filter: blur(4px);
+  }
+}
+
+/* 全画面表示（フルスクリーン）時は操作UIと戻るボタンを非表示にし、本を画面いっぱいに広げる */
+:fullscreen .controls,
+:fullscreen #back-btn {
+  display: none !important;
+}
+
+:fullscreen #viewer-container {
+  height: 100vh !important;
+  height: 100dvh !important;
+}
