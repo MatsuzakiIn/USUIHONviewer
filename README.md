@@ -59,5 +59,8 @@ HTML / CSS / JavaScript の静的ファイルのみで構成されており、�
 * **拡大中の移動**：ドラッグ / 矢印キー
 * **全画面切替**：`F` キー
 
-## License
-MIT License
+## License / ライセンス
+
+[MIT License](LICENSE)（`books/` 内のデモ用サンプル画像は対象外です）
+
+[MIT License](LICENSE) (Sample images in `books/` are excluded.)
